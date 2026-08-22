@@ -827,6 +827,30 @@
             .lightbox { transition: none !important; }
         }
 
+        /* ===== SCROLL REVEAL =====
+           Hard rule: this class (and its is-visible counterpart) may only ever be applied to an
+           element that does NOT carry data-en/data-pt/data-es — those get rewritten by setLang()
+           via innerHTML, and rewriting a class-bearing element's own class is not what innerHTML
+           does, but keeping the two concerns on separate elements removes any doubt, permanently. */
+        .reveal {
+            opacity: 0;
+            transform: translateY(16px);
+            transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+        }
+
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .reveal, .reveal.is-visible {
+                opacity: 1 !important;
+                transform: none !important;
+                transition: none !important;
+            }
+        }
+
         /* ===== RESPONSIVE ===== */
         @media (max-width: 900px) {
             .about-grid, .order-grid { grid-template-columns: 1fr; gap: 3rem; }
@@ -873,11 +897,17 @@
     <!-- HERO -->
     <section class="hero">
         <div class="hero-content">
-            <div class="hero-tag" data-en="Artisan Bakery — Milford, MA" data-pt="Confeitaria Artesanal — Milford, MA" data-es="Pastelería Artesanal — Milford, MA">Confeitaria Artesanal — Milford, MA</div>
-            <h1 data-en="Custom cakes made with <em>love and creativity</em>" data-pt="Bolos personalizados feitos com <em>carinho e criatividade</em>" data-es="Pasteles personalizados hechos con <em>cariño y creatividad</em>">Bolos personalizados feitos com <em>carinho e criatividade</em></h1>
-            <div class="hero-divider"></div>
-            <p data-en="Behind Si Sweet Cakes is a love for transforming special moments into even sweeter experiences. Every cake is handmade with attention to detail and quality ingredients. Authentic Brazilian flavors — brigadeiro, cream & strawberry, and more." data-pt="Por trás da Si Sweet Cakes existe amor por transformar momentos especiais em experiências ainda mais doces. Cada bolo é feito à mão, com atenção aos detalhes e ingredientes de qualidade. Sabores brasileiros autênticos — brigadeiro, ninho com morango, e muito mais." data-es="Detrás de Si Sweet Cakes hay amor por transformar momentos especiales en experiencias aún más dulces. Cada pastel está hecho a mano, con atención al detalle e ingredientes de calidad. Sabores brasileños auténticos — brigadeiro, nido con fresa, y mucho más.">Por trás da Si Sweet Cakes existe amor por transformar momentos especiais em experiências ainda mais doces. Cada bolo é feito à mão, com atenção aos detalhes e ingredientes de qualidade. Sabores brasileiros autênticos — brigadeiro, ninho com morango, e muito mais.</p>
-            <div class="brazil-accent">
+            <div class="reveal">
+                <div class="hero-tag" data-en="Artisan Bakery — Milford, MA" data-pt="Confeitaria Artesanal — Milford, MA" data-es="Pastelería Artesanal — Milford, MA">Confeitaria Artesanal — Milford, MA</div>
+            </div>
+            <div class="reveal">
+                <h1 data-en="Custom cakes made with <em>love and creativity</em>" data-pt="Bolos personalizados feitos com <em>carinho e criatividade</em>" data-es="Pasteles personalizados hechos con <em>cariño y creatividad</em>">Bolos personalizados feitos com <em>carinho e criatividade</em></h1>
+            </div>
+            <div class="hero-divider reveal"></div>
+            <div class="reveal">
+                <p data-en="Behind Si Sweet Cakes is a love for transforming special moments into even sweeter experiences. Every cake is handmade with attention to detail and quality ingredients. Authentic Brazilian flavors — brigadeiro, cream & strawberry, and more." data-pt="Por trás da Si Sweet Cakes existe amor por transformar momentos especiais em experiências ainda mais doces. Cada bolo é feito à mão, com atenção aos detalhes e ingredientes de qualidade. Sabores brasileiros autênticos — brigadeiro, ninho com morango, e muito mais." data-es="Detrás de Si Sweet Cakes hay amor por transformar momentos especiales en experiencias aún más dulces. Cada pastel está hecho a mano, con atención al detalle e ingredientes de calidad. Sabores brasileños auténticos — brigadeiro, nido con fresa, y mucho más.">Por trás da Si Sweet Cakes existe amor por transformar momentos especiais em experiências ainda mais doces. Cada bolo é feito à mão, com atenção aos detalhes e ingredientes de qualidade. Sabores brasileiros autênticos — brigadeiro, ninho com morango, e muito mais.</p>
+            </div>
+            <div class="brazil-accent reveal">
                 <span class="green"></span>
                 <span class="gold"></span>
                 <span class="blue"></span>
@@ -889,11 +919,11 @@
     <section class="about" id="about">
         <div class="container">
             <div class="about-grid">
-                <div class="about-image">
+                <div class="about-image reveal">
                     <img src="public/media/bolos/bolo-pintado-04.jpg" width="1350" height="1013" loading="lazy" decoding="async" alt="Bolo com pintura à mão em estilo azulejo, feito por Si">
                     <div class="about-image-frame"></div>
                 </div>
-                <div class="about-content">
+                <div class="about-content reveal">
                     <h3 data-en="Meet <em>Si</em>" data-pt="Conheça a <em>Si</em>" data-es="Conoce a <em>Si</em>">Conheça a <em>Si</em></h3>
                     <p data-en="Hello! I'm Si, the baker behind Si Sweet Cakes. My passion for baking started in Brazil, where I learned that a well-made cake goes far beyond flavor — it's about creating memories." data-pt="Olá! Eu sou a Si, a confeiteira por trás da Si Sweet Cakes. Minha paixão por confeitaria começou no Brasil, onde aprendi que um bolo bem feito vai muito além do sabor — é sobre criar memórias." data-es="¡Hola! Soy Si, la pastelera detrás de Si Sweet Cakes. Mi pasión por la repostería comenzó en Brasil, donde aprendí que un pastel bien hecho va mucho más allá del sabor — se trata de crear recuerdos.">Olá! Eu sou a Si, a confeiteira por trás da Si Sweet Cakes. Minha paixão por confeitaria começou no Brasil, onde aprendi que um bolo bem feito vai muito além do sabor — é sobre criar memórias.</p>
                     <p data-en="Here in Milford, Massachusetts, I carry that Brazilian tradition of making everything with care. From themed birthday cakes to elegant wedding desserts, every creation is unique and tailor-made for your special moment." data-pt="Aqui em Milford, Massachusetts, levo comigo essa tradição brasileira de fazer tudo com carinho. Desde bolos de aniversário temáticos até sobremesas elegantes para casamentos, cada criação é única e feita sob medida para o seu momento especial." data-es="Aquí en Milford, Massachusetts, llevo conmigo esa tradición brasileña de hacer todo con cariño. Desde pasteles de cumpleaños temáticos hasta postres elegantes para bodas, cada creación es única y hecha a medida para tu momento especial.">Aqui em Milford, Massachusetts, levo comigo essa tradição brasileira de fazer tudo com carinho. Desde bolos de aniversário temáticos até sobremesas elegantes para casamentos, cada criação é única e feita sob medida para o seu momento especial.</p>
@@ -907,18 +937,18 @@
     <!-- GALLERY -->
     <section class="gallery" id="gallery">
         <div class="container">
-            <div class="section-header">
+            <div class="section-header reveal">
                 <h2 data-en="Gallery of <em>Creations</em>" data-pt="Galeria de <em>Criações</em>" data-es="Galería de <em>Creaciones</em>">Galeria de <em>Criações</em></h2>
                 <div class="section-divider"></div>
                 <p data-en="Every cake tells a story. Here are some of the creations I've had the pleasure of making." data-pt="Cada bolo conta uma história. Aqui estão algumas das criações que tive o prazer de fazer." data-es="Cada pastel cuenta una historia. Aquí están algunas de las creaciones que he tenido el placer de hacer.">Cada bolo conta uma história. Aqui estão algumas das criações que tive o prazer de fazer.</p>
             </div>
-            <div class="gallery-tabs" role="tablist">
+            <div class="gallery-tabs reveal" role="tablist">
                 <button class="gallery-tab active" role="tab" aria-selected="true" data-tab="bolos" data-en="Cakes" data-pt="Bolos" data-es="Pasteles">Bolos</button>
                 <button class="gallery-tab" role="tab" aria-selected="false" data-tab="doces_finos" data-en="Fine Sweets" data-pt="Doces finos" data-es="Dulces finos">Doces finos</button>
                 <button class="gallery-tab" role="tab" aria-selected="false" data-tab="caixas" data-en="Boxes &amp; Occasions" data-pt="Caixas &amp; datas" data-es="Cajas y fechas">Caixas &amp; datas</button>
             </div>
             <!-- Gallery grid populated by JS from the MEDIA manifest (see renderGallery) -->
-            <div class="gallery-grid-wrap">
+            <div class="gallery-grid-wrap reveal">
                 <div class="gallery-grid visible" id="galleryGrid"></div>
             </div>
         </div>
@@ -927,23 +957,23 @@
     <!-- MENU -->
     <section class="menu" id="menu">
         <div class="container">
-            <div class="section-header">
+            <div class="section-header reveal">
                 <h2 data-en="Menu & <em>Pricing</em>" data-pt="Cardápio & <em>Preços</em>" data-es="Menú & <em>Precios</em>">Cardápio & <em>Preços</em></h2>
                 <div class="section-divider"></div>
                 <p data-en="Every order is custom-quoted — these are starting points, not fixed prices." data-pt="Cada encomenda tem orçamento personalizado — estes são pontos de partida, não preços fixos." data-es="Cada pedido tiene presupuesto personalizado — estos son puntos de partida, no precios fijos.">Cada encomenda tem orçamento personalizado — estes são pontos de partida, não preços fixos.</p>
             </div>
             <div class="menu-grid">
-                <div class="menu-card">
+                <div class="menu-card reveal">
                     <h3 data-en="Cakes" data-pt="Bolos" data-es="Pasteles">Bolos</h3>
                     <div class="price">$__ <span data-en="starting" data-pt="a partir" data-es="desde">a partir</span></div>
                     <p data-en="Custom cakes for birthdays, weddings, and other celebrations." data-pt="Bolos personalizados para aniversários, casamentos e outras comemorações." data-es="Pasteles personalizados para cumpleaños, bodas y otras celebraciones.">Bolos personalizados para aniversários, casamentos e outras comemorações.</p>
                 </div>
-                <div class="menu-card">
+                <div class="menu-card reveal">
                     <h3 data-en="Fine Sweets" data-pt="Doces finos" data-es="Dulces finos">Doces finos</h3>
                     <div class="price">$__ <span data-en="starting" data-pt="a partir" data-es="desde">a partir</span></div>
                     <p data-en="Handmade sweets for party tables, like morangos do amor and other creations." data-pt="Docinhos artesanais para mesas de festa, como morangos do amor e outras criações." data-es="Dulces artesanales para mesas de fiesta, como morangos do amor y otras creaciones.">Docinhos artesanais para mesas de festa, como morangos do amor e outras criações.</p>
                 </div>
-                <div class="menu-card">
+                <div class="menu-card reveal">
                     <h3 data-en="Boxes &amp; Occasions" data-pt="Caixas &amp; datas" data-es="Cajas y fechas">Caixas &amp; datas</h3>
                     <div class="price">$__ <span data-en="starting" data-pt="a partir" data-es="desde">a partir</span></div>
                     <p data-en="Giftable boxes for special dates, like Valentine's Day." data-pt="Caixas presenteáveis para datas especiais, como Dia dos Namorados." data-es="Cajas para regalar en fechas especiales, como el Día de San Valentín.">Caixas presenteáveis para datas especiais, como Dia dos Namorados.</p>
@@ -961,13 +991,13 @@
     <!-- ORDER / CONTACT -->
     <section class="order" id="order">
         <div class="container">
-            <div class="section-header">
+            <div class="section-header reveal">
                 <h2 data-en="Place Your <em>Order</em>" data-pt="Faça sua <em>Encomenda</em>" data-es="Haz tu <em>Pedido</em>">Faça sua <em>Encomenda</em></h2>
                 <div class="section-divider"></div>
                 <p data-en="Choose a package above or fill out the form for a custom quote." data-pt="Escolha um pacote acima ou preencha o formulário para um orçamento personalizado." data-es="Elige un paquete arriba o completa el formulario para una cotización personalizada.">Escolha um pacote acima ou preencha o formulário para um orçamento personalizado.</p>
             </div>
             <div class="order-grid">
-                <div class="order-info">
+                <div class="order-info reveal">
                     <h3 data-en="How It Works" data-pt="Como Funciona" data-es="Cómo Funciona">Como Funciona</h3>
                     <p data-en="It's simple! Fill out the form with your event details, and reserve your date with a deposit." data-pt="É simples! Preencha o formulário com os detalhes do seu evento e reserve sua data com um sinal." data-es="¡Es simple! Completa el formulario con los detalles de tu evento y reserva tu fecha con un depósito.">É simples! Preencha o formulário com os detalhes do seu evento e reserve sua data com um sinal.</p>
 
@@ -1004,7 +1034,7 @@
                         <p data-en="&quot;Order at least 7 days in advance. For urgent orders (less than 7 days), contact us via WhatsApp to check availability.&quot;" data-pt="&quot;Encomende com pelo menos 7 dias de antecedência. Para encomendas urgentes (menos de 7 dias), entre em contato pelo WhatsApp para verificar disponibilidade.&quot;" data-es="&quot;Encarga con al menos 7 días de anticipación. Para pedidos urgentes (menos de 7 días), contáctanos por WhatsApp para verificar disponibilidad.&quot;">"Encomende com pelo menos 7 dias de antecedência. Para encomendas urgentes (menos de 7 dias), entre em contato pelo WhatsApp para verificar disponibilidade."</p>
                     </div>
                 </div>
-                <div class="order-form">
+                <div class="order-form reveal">
                     <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST" id="orderForm">
                         <div class="form-row">
                             <div class="form-group">
@@ -1339,6 +1369,50 @@
                 reserveStep.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
             });
         }
+
+        // ===== SCROLL REVEAL =====
+        // Hard rule (verified above, at every call site that assigns .reveal in the HTML):
+        // the .reveal/.is-visible classes never sit on an element carrying data-en/data-pt/data-es.
+        // Fires once per element (observer.unobserve after intersecting) — a later language switch
+        // can never re-hide or re-trigger anything, because it never touches these elements at all.
+        function applyStagger(elements, stepMs) {
+            elements.forEach((el, i) => { el.style.transitionDelay = `${i * stepMs}ms`; });
+        }
+
+        function initScrollReveal() {
+            if (prefersReducedMotion) {
+                document.querySelectorAll('.reveal').forEach(el => el.classList.add('is-visible'));
+                return;
+            }
+
+            // Hero is above the fold at load — reveal on load, not on scroll.
+            const heroReveals = Array.from(document.querySelectorAll('.hero .reveal'));
+            applyStagger(heroReveals, 100);
+            requestAnimationFrame(() => heroReveals.forEach(el => el.classList.add('is-visible')));
+
+            const observer = new IntersectionObserver((entries, obs) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        obs.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.15 });
+
+            // Everything below the fold: grouped so siblings stagger together.
+            const scrollGroups = [
+                document.querySelectorAll('.about .reveal'),
+                document.querySelectorAll('#gallery .reveal'),
+                document.querySelectorAll('#menu .reveal'),
+                document.querySelectorAll('#order .reveal')
+            ];
+            scrollGroups.forEach(group => {
+                applyStagger(Array.from(group), 60);
+                group.forEach(el => observer.observe(el));
+            });
+        }
+
+        initScrollReveal();
 
         // Navbar scroll effect
         window.addEventListener('scroll', () => {
