@@ -494,85 +494,6 @@
 
         .btn-order:hover { background: var(--brazil-green); }
 
-        /* ===== TESTIMONIALS ===== */
-        .testimonials { background: var(--cream); }
-
-        .testimonials-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 2rem;
-        }
-
-        .testimonial-card {
-            background: var(--white);
-            padding: 2.5rem;
-            border: 1px solid var(--light-grey);
-            position: relative;
-        }
-
-        .testimonial-card::before {
-            content: '"';
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 4rem;
-            color: var(--warm-gold);
-            position: absolute;
-            top: 10px; left: 20px;
-            line-height: 1;
-            opacity: 0.5;
-        }
-
-        .testimonial-header {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            margin-bottom: 1.5rem;
-            padding-top: 1rem;
-        }
-
-        .testimonial-avatar {
-            width: 45px; height: 45px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, var(--blush), var(--light-grey));
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--charcoal);
-            font-weight: 600;
-            font-size: 1rem;
-            font-family: 'Montserrat', sans-serif;
-        }
-
-        .testimonial-author-info h4 {
-            font-size: 0.9rem;
-            font-weight: 600;
-            color: var(--charcoal);
-        }
-
-        .testimonial-author-info .ig-handle {
-            font-size: 0.75rem;
-            color: var(--soft-grey);
-        }
-
-        .testimonial-text {
-            font-style: italic;
-            color: var(--soft-grey);
-            font-size: 0.95rem;
-            line-height: 1.8;
-            margin-bottom: 1rem;
-        }
-
-        .testimonial-rating {
-            color: var(--brazil-gold);
-            font-size: 1rem;
-            letter-spacing: 2px;
-        }
-
-        .testimonial-date {
-            font-size: 0.75rem;
-            color: var(--soft-grey);
-            margin-top: 0.5rem;
-        }
-
         /* ===== ORDER ===== */
         .order { background: var(--white); }
 
@@ -909,14 +830,14 @@
         /* ===== RESPONSIVE ===== */
         @media (max-width: 900px) {
             .about-grid, .order-grid { grid-template-columns: 1fr; gap: 3rem; }
-            .gallery-grid, .menu-grid, .testimonials-grid { grid-template-columns: repeat(2, 1fr); }
+            .gallery-grid, .menu-grid { grid-template-columns: repeat(2, 1fr); }
             .footer-grid { grid-template-columns: 1fr 1fr; }
         }
 
         @media (max-width: 600px) {
             .nav-links { display: none; }
             .mobile-menu-btn { display: block; }
-            .gallery-grid, .menu-grid, .testimonials-grid { grid-template-columns: 1fr; }
+            .gallery-grid, .menu-grid { grid-template-columns: 1fr; }
             .footer-grid { grid-template-columns: 1fr; }
             .form-row { grid-template-columns: 1fr; }
             section { padding: 60px 5%; }
@@ -937,7 +858,6 @@
                     <li><a href="#about" data-en="About" data-pt="Sobre" data-es="Sobre">Sobre</a></li>
                     <li><a href="#gallery" data-en="Gallery" data-pt="Galeria" data-es="Galería">Galeria</a></li>
                     <li><a href="#menu" data-en="Menu" data-pt="Cardápio" data-es="Menú">Cardápio</a></li>
-                    <li><a href="#testimonials" data-en="Reviews" data-pt="Depoimentos" data-es="Reseñas">Depoimentos</a></li>
                     <li><a href="#order" class="nav-cta" data-en="Order" data-pt="Encomendar" data-es="Pedir">Encomendar</a></li>
                 </ul>
                 <div class="lang-switcher">
@@ -1034,91 +954,6 @@
             </div>
             <div class="notice-box" style="max-width: 700px; margin-left: auto; margin-right: auto;">
                 <p data-en="&quot;What changes the price: size and number of servings, level of decoration detail, special ingredients, and rush turnaround. Every quote is personal — message Si on WhatsApp for an exact number.&quot;" data-pt="&quot;O que muda o preço: tamanho e número de porções, nível de detalhe da decoração, ingredientes especiais e prazo de entrega urgente. Cada orçamento é personalizado — fale com a Si pelo WhatsApp para um valor exato.&quot;" data-es="&quot;Qué cambia el precio: tamaño y número de porciones, nivel de detalle de la decoración, ingredientes especiales y entrega urgente. Cada presupuesto es personalizado — escribe a Si por WhatsApp para un valor exacto.&quot;">"O que muda o preço: tamanho e número de porções, nível de detalhe da decoração, ingredientes especiais e prazo de entrega urgente. Cada orçamento é personalizado — fale com a Si pelo WhatsApp para um valor exato."</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- TESTIMONIALS -->
-    <section class="testimonials" id="testimonials">
-        <div class="container">
-            <div class="section-header">
-                <h2 data-en="What Clients <em>Say</em>" data-pt="O que os Clientes <em>Dizem</em>" data-es="Lo que los Clientes <em>Dicen</em>">O que os Clientes <em>Dizem</em></h2>
-                <div class="section-divider"></div>
-                <p data-en="Real reviews from Instagram customers." data-pt="Depoimentos reais de clientes do Instagram." data-es="Reseñas reales de clientes de Instagram.">Depoimentos reais de clientes do Instagram.</p>
-            </div>
-            <div class="testimonials-grid">
-                <div class="testimonial-card">
-                    <div class="testimonial-header">
-                        <div class="testimonial-avatar">JF</div>
-                        <div class="testimonial-author-info">
-                            <h4>Juliana F.</h4>
-                            <div class="ig-handle">@julifernandes</div>
-                        </div>
-                    </div>
-                    <p class="testimonial-text" data-en="&quot;Si made my daughter's birthday cake and it was PERFECT! She captured exactly the theme I wanted. Besides beautiful, it was delicious. The brigadeiro was impeccable!&quot;" data-pt="&quot;A Si fez o bolo de aniversário da minha filha e ficou PERFEITO! Ela captou exatamente o tema que eu queria. Além de lindo, estava uma delícia. O brigadeiro estava impecável!&quot;" data-es="&quot;¡Si hizo el pastel de cumpleaños de mi hija y quedó PERFECTO! Captó exactamente el tema que quería. Además de hermoso, estaba delicioso. ¡El brigadeiro estaba impecable!&quot;">"A Si fez o bolo de aniversário da minha filha e ficou PERFEITO! Ela captou exatamente o tema que eu queria. Além de lindo, estava uma delícia. O brigadeiro estava impecável!"</p>
-                    <div class="testimonial-rating">★★★★★</div>
-                    <div class="testimonial-date" data-en="Kids Birthday — Mar 2026" data-pt="Aniversário Infantil — Mar 2026" data-es="Cumpleaños Infantil — Mar 2026">Aniversário Infantil — Mar 2026</div>
-                </div>
-                <div class="testimonial-card">
-                    <div class="testimonial-header">
-                        <div class="testimonial-avatar">AM</div>
-                        <div class="testimonial-author-info">
-                            <h4>Ana M.</h4>
-                            <div class="ig-handle">@anamariaboston</div>
-                        </div>
-                    </div>
-                    <p class="testimonial-text" data-en="&quot;I ordered the wedding cake and it was simply wonderful. All the guests complimented it! The attention to detail is incredible. The cream & strawberry was the hit of the party!&quot;" data-pt="&quot;Encomendei o bolo de casamento e foi simplesmente maravilhoso. Todos os convidados elogiaram! A atenção aos detalhes é incrível. O bolo de ninho com morango foi o hit da festa!&quot;" data-es="&quot;Encargué el pastel de bodas y fue simplemente maravilloso. ¡Todos los invitados lo elogiaron! La atención al detalle es increíble. ¡El pastel de nido con fresa fue el éxito de la fiesta!&quot;">"Encomendei o bolo de casamento e foi simplesmente maravilhoso. Todos os convidados elogiaram! A atenção aos detalhes é incrível. O bolo de ninho com morango foi o hit da festa!"</p>
-                    <div class="testimonial-rating">★★★★★</div>
-                    <div class="testimonial-date" data-en="Wedding — Feb 2026" data-pt="Casamento — Fev 2026" data-es="Boda — Feb 2026">Casamento — Fev 2026</div>
-                </div>
-                <div class="testimonial-card">
-                    <div class="testimonial-header">
-                        <div class="testimonial-avatar">CR</div>
-                        <div class="testimonial-author-info">
-                            <h4>Camila R.</h4>
-                            <div class="ig-handle">@camilarocha.ma</div>
-                        </div>
-                    </div>
-                    <p class="testimonial-text" data-en="&quot;I'm already a loyal customer! Whenever I need something sweet and special, I know I can count on Si. The brigadeiro cake is the best I've had in the USA. Highly recommend!&quot;" data-pt="&quot;Já sou cliente fiel da Si! Sempre que preciso de algo doce e especial, sei que posso contar com ela. O bolo de brigadeiro é o melhor que já comi aqui nos EUA. Super recomendo!&quot;" data-es="&quot;¡Ya soy cliente fiel de Si! Siempre que necesito algo dulce y especial, sé que puedo contar con ella. El pastel de brigadeiro es el mejor que he probado en EE.UU. ¡Súper recomendado!&quot;">"Já sou cliente fiel da Si! Sempre que preciso de algo doce e especial, sei que posso contar com ela. O bolo de brigadeiro é o melhor que já comi aqui nos EUA. Super recomendo!"</p>
-                    <div class="testimonial-rating">★★★★★</div>
-                    <div class="testimonial-date" data-en="Repeat Customer" data-pt="Cliente Recorrente" data-es="Cliente Recurrente">Cliente Recorrente</div>
-                </div>
-                <div class="testimonial-card">
-                    <div class="testimonial-header">
-                        <div class="testimonial-avatar">LS</div>
-                        <div class="testimonial-author-info">
-                            <h4>Larissa S.</h4>
-                            <div class="ig-handle">@larissasouza</div>
-                        </div>
-                    </div>
-                    <p class="testimonial-text" data-en="&quot;I ordered through the website and it was super easy! Si responded quickly on WhatsApp, sent me photos of the process, and the cake arrived perfect. The red velvet flavor is unreal!&quot;" data-pt="&quot;Fiz a encomenda pelo site e foi super fácil! A Si respondeu rápido no WhatsApp, me enviou fotos do processo e o bolo chegou perfeito. O sabor de red velvet é surreal!&quot;" data-es="&quot;¡Hice el pedido por el sitio web y fue súper fácil! Si respondió rápido por WhatsApp, me envió fotos del proceso y el pastel llegó perfecto. ¡El sabor de red velvet es irreal!&quot;">"Fiz a encomenda pelo site e foi super fácil! A Si respondeu rápido no WhatsApp, me enviou fotos do processo e o bolo chegou perfeito. O sabor de red velvet é surreal!"</p>
-                    <div class="testimonial-rating">★★★★★</div>
-                    <div class="testimonial-date" data-en="Baby Shower — Jan 2026" data-pt="Chá de Bebê — Jan 2026" data-es="Baby Shower — Ene 2026">Chá de Bebê — Jan 2026</div>
-                </div>
-                <div class="testimonial-card">
-                    <div class="testimonial-header">
-                        <div class="testimonial-avatar">TP</div>
-                        <div class="testimonial-author-info">
-                            <h4>Thiago P.</h4>
-                            <div class="ig-handle">@thiagopereira.88</div>
-                        </div>
-                    </div>
-                    <p class="testimonial-text" data-en="&quot;I ordered a cake for my mom's birthday and she cried when she saw it! The decoration was impeccable and the cream & strawberry flavor reminded her so much of cakes from Brazil. Thank you, Si!&quot;" data-pt="&quot;Pedi um bolo pro aniversário da minha mãe e ela chorou quando viu! A decoração estava impecável e o sabor de ninho com morango lembrou muito os bolos do Brasil. Obrigado, Si!&quot;" data-es="&quot;¡Pedí un pastel para el cumpleaños de mi mamá y lloró cuando lo vio! La decoración estaba impecable y el sabor de nido con fresa le recordó mucho a los pasteles de Brasil. ¡Gracias, Si!&quot;">"Pedi um bolo pro aniversário da minha mãe e ela chorou quando viu! A decoração estava impecável e o sabor de ninho com morango lembrou muito os bolos do Brasil. Obrigado, Si!"</p>
-                    <div class="testimonial-rating">★★★★★</div>
-                    <div class="testimonial-date" data-en="Birthday — Dec 2025" data-pt="Aniversário — Dez 2025" data-es="Cumpleaños — Dic 2025">Aniversário — Dez 2025</div>
-                </div>
-                <div class="testimonial-card">
-                    <div class="testimonial-header">
-                        <div class="testimonial-avatar">MB</div>
-                        <div class="testimonial-author-info">
-                            <h4>Mariana B.</h4>
-                            <div class="ig-handle">@maribernardes</div>
-                        </div>
-                    </div>
-                    <p class="testimonial-text" data-en="&quot;The party kit Si put together for my sister's baby shower was a showstopper. The decorated sweets, the cupcakes, and the main cake — everything was perfect! Worth every penny.&quot;" data-pt="&quot;O kit festa que a Si montou para o chá de bebê da minha irmã foi um show à parte. Os docinhos decorados, os cupcakes, e o bolo principal — tudo perfeito! Vale cada centavo.&quot;" data-es="&quot;¡El kit fiesta que Si armó para el baby shower de mi hermana fue un espectáculo! Los dulces decorados, los cupcakes y el pastel principal — ¡todo perfecto! Vale cada centavo.&quot;">"O kit festa que a Si montou para o chá de bebê da minha irmã foi um show à parte. Os docinhos decorados, os cupcakes, e o bolo principal — tudo perfeito! Vale cada centavo."</p>
-                    <div class="testimonial-rating">★★★★★</div>
-                    <div class="testimonial-date" data-en="Baby Shower — Nov 2025" data-pt="Chá de Bebê — Nov 2025" data-es="Baby Shower — Nov 2025">Chá de Bebê — Nov 2025</div>
-                </div>
             </div>
         </div>
     </section>
