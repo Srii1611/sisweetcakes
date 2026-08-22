@@ -276,7 +276,7 @@
 
         .about-image img {
             width: 100%;
-            aspect-ratio: 3/4;
+            aspect-ratio: 4/5;
             object-fit: cover;
             border-radius: 0;
             box-shadow: 0 20px 60px rgba(0,0,0,0.08);
@@ -836,7 +836,7 @@
         <div class="container">
             <div class="about-grid">
                 <div class="about-image">
-                    <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600&h=800&fit=crop" alt="Si Sweet Cakes">
+                    <img src="public/media/bolos/bolo-pintado-04.jpg" width="1350" height="1013" loading="lazy" decoding="async" alt="Bolo com pintura à mão em estilo azulejo, feito por Si">
                     <div class="about-image-frame"></div>
                 </div>
                 <div class="about-content">
@@ -858,32 +858,8 @@
                 <div class="section-divider"></div>
                 <p data-en="Every cake tells a story. Here are some of the creations I've had the pleasure of making." data-pt="Cada bolo conta uma história. Aqui estão algumas das criações que tive o prazer de fazer." data-es="Cada pastel cuenta una historia. Aquí están algunas de las creaciones que he tenido el placer de hacer.">Cada bolo conta uma história. Aqui estão algumas das criações que tive o prazer de fazer.</p>
             </div>
-            <div class="gallery-grid">
-                <div class="gallery-item">
-                    <img src="https://kimi-web-img.kimi.ai/img/cdn.tasteatlas.com/86095f175291e456559ff7d2b11e0832a8dd8089.jpg" alt="Brigadeiro">
-                    <div class="gallery-overlay"><span data-en="View" data-pt="Ver" data-es="Ver">Ver</span></div>
-                </div>
-                <div class="gallery-item">
-                    <img src="https://kimi-web-img.kimi.ai/img/dulcerellacakes.com/3b51dc5d6741301f4556089b16dc245a38a5ed30.jpg" alt="Wedding">
-                    <div class="gallery-overlay"><span data-en="View" data-pt="Ver" data-es="Ver">Ver</span></div>
-                </div>
-                <div class="gallery-item">
-                    <img src="https://kimi-web-img.kimi.ai/img/jennyisbaking.com/09a00e9bac2ecb1334b90a1498d1467da69b483d.jpg" alt="Brigadeiro Decorated">
-                    <div class="gallery-overlay"><span data-en="View" data-pt="Ver" data-es="Ver">Ver</span></div>
-                </div>
-                <div class="gallery-item">
-                    <img src="https://kimi-web-img.kimi.ai/img/dulcerellacakes.com/a15802399a60a69465cb659c2a3abb8f2f6c440c.jpg" alt="Minimalist">
-                    <div class="gallery-overlay"><span data-en="View" data-pt="Ver" data-es="Ver">Ver</span></div>
-                </div>
-                <div class="gallery-item">
-                    <img src="https://kimi-web-img.kimi.ai/img/www.oliviascuisine.com/60f7e28f0231545fb0540d7e40e2255db7998a36.jpg" alt="Brigadeiro Cake">
-                    <div class="gallery-overlay"><span data-en="View" data-pt="Ver" data-es="Ver">Ver</span></div>
-                </div>
-                <div class="gallery-item">
-                    <img src="https://kimi-web-img.kimi.ai/img/braziliankitchenabroad.com/2a0e0896298ead9303364ec5ba7b5b0f99cb4453.jpg" alt="Chocolate">
-                    <div class="gallery-overlay"><span data-en="View" data-pt="Ver" data-es="Ver">Ver</span></div>
-                </div>
-            </div>
+            <!-- Gallery grid populated by JS from the MEDIA manifest below (see Section 2 render logic) -->
+            <div class="gallery-grid" id="galleryGrid"></div>
         </div>
     </section>
 
@@ -1136,6 +1112,32 @@
     </footer>
 
     <script>
+        // Hand-written media manifest — 16 images total, doesn't justify a build step.
+        // width/height are intrinsic file dimensions (zero CLS); visual crop to 4:5 is CSS (aspect-ratio + object-fit: cover).
+        const MEDIA = {
+            bolos: [
+                { file: 'bolo-oh-baby-02.jpg', w: 980, h: 1800, alt: 'Bolo Oh Baby, detalhe lateral' },
+                { file: 'bolo-oh-baby-03.jpg', w: 650, h: 1800, alt: 'Bolo Oh Baby, urso e flores' },
+                { file: 'bolo-pintado-04.jpg', w: 1350, h: 1013, alt: 'Bolo pintado à mão em estilo azulejo' },
+                { file: 'bolo-dolares-05.jpg', w: 3024, h: 2695, alt: 'Bolo temático com estampa de notas de dólar' }
+            ],
+            doces_finos: [
+                { file: 'doce-morango-amor-01.jpg', w: 3024, h: 3049, alt: 'Morangos do amor, cobertura vermelha brilhante' },
+                { file: 'doce-morango-amor-02.jpg', w: 3024, h: 3049, alt: 'Morangos do amor, close em bandeja' },
+                { file: 'doce-morango-amor-03.jpg', w: 3024, h: 3049, alt: 'Morangos do amor, vista em círculo' },
+                { file: 'doce-morango-amor-04.jpg', w: 3002, h: 3027, alt: 'Morangos do amor, arranjo completo' }
+            ],
+            caixas: [
+                { file: 'caixa-mini-bolo-01.jpg', w: 1440, h: 1920, alt: 'Caixa com mini bolo e laço vermelho' },
+                { file: 'caixa-xicara-02.jpg', w: 1200, h: 1600, alt: 'Doce em formato de coração sobre mármore' },
+                { file: 'caixa-coracao-03.jpg', w: 1200, h: 1600, alt: 'Caixa coração com janela, laço vermelho' },
+                { file: 'caixa-valentine-04.jpg', w: 1200, h: 1600, alt: 'Caixa de Dia dos Namorados aberta, vista de cima' },
+                { file: 'caixa-valentine-05.jpg', w: 1200, h: 1600, alt: 'Caixa de Dia dos Namorados, ângulo lateral' },
+                { file: 'caixa-valentine-06.jpg', w: 1200, h: 1600, alt: 'Caixa de Dia dos Namorados, vista plana' },
+                { file: 'caixa-mug-07.jpg', w: 1200, h: 1600, alt: 'Caixa com laço vermelho e doce em xícara' }
+            ]
+        };
+
         let currentLang = 'pt';
 
         function setLang(lang) {
