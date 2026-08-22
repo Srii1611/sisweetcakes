@@ -448,23 +448,6 @@
             transform: translateY(-5px);
         }
 
-        .menu-card.featured {
-            border: 1px solid var(--brazil-green);
-            background: linear-gradient(135deg, var(--cream), #f0f7f2);
-        }
-
-        .menu-card.featured::before {
-            content: attr(data-badge);
-            position: absolute;
-            top: -1px; right: -1px;
-            background: var(--brazil-green);
-            color: var(--white);
-            padding: 0.4rem 1rem;
-            font-size: 0.6rem;
-            font-weight: 600;
-            letter-spacing: 1px;
-        }
-
         .menu-card h3 {
             font-family: 'Cormorant Garamond', serif;
             font-size: 1.5rem;
@@ -491,13 +474,6 @@
             color: var(--soft-grey);
             margin-bottom: 1.5rem;
             line-height: 1.7;
-        }
-
-        .menu-card .flavors {
-            font-size: 0.8rem;
-            color: var(--soft-grey);
-            margin-bottom: 1.5rem;
-            font-style: italic;
         }
 
         .btn-order {
@@ -739,6 +715,34 @@
             font-style: italic;
             line-height: 1.7;
         }
+
+        .reserve-step {
+            margin-top: 2rem;
+            padding: 2rem;
+            background: var(--white);
+            border: 1px dashed var(--warm-gold);
+        }
+
+        .reserve-step h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            font-weight: 400;
+            margin-bottom: 0.5rem;
+        }
+
+        .reserve-step p { color: var(--soft-grey); font-size: 0.9rem; margin-bottom: 1rem; }
+
+        .reserve-amount {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        #reserveDepositBtn[disabled] { opacity: 0.5; cursor: not-allowed; }
+
+        .reserve-note { font-size: 0.75rem; font-style: italic; margin-top: 0.75rem; }
+
+        .reserve-confirmed { margin-top: 1rem; font-weight: 600; color: var(--brazil-green); }
 
         /* ===== FOOTER ===== */
         footer {
@@ -1006,33 +1010,30 @@
             <div class="section-header">
                 <h2 data-en="Menu & <em>Pricing</em>" data-pt="Cardápio & <em>Preços</em>" data-es="Menú & <em>Precios</em>">Cardápio & <em>Preços</em></h2>
                 <div class="section-divider"></div>
-                <p data-en="Transparent pricing. All cakes are made to order with 7 days notice." data-pt="Preços transparentes. Todos os bolos são feitos sob encomenda com 7 dias de antecedência." data-es="Precios transparentes. Todos los pasteles se hacen por encargo con 7 días de anticipación.">Preços transparentes. Todos os bolos são feitos sob encomenda com 7 dias de antecedência.</p>
+                <p data-en="Every order is custom-quoted — these are starting points, not fixed prices." data-pt="Cada encomenda tem orçamento personalizado — estes são pontos de partida, não preços fixos." data-es="Cada pedido tiene presupuesto personalizado — estos son puntos de partida, no precios fijos.">Cada encomenda tem orçamento personalizado — estes são pontos de partida, não preços fixos.</p>
             </div>
             <div class="menu-grid">
                 <div class="menu-card">
-                    <h3 data-en="Simple Cake" data-pt="Bolo Simples" data-es="Pastel Simple">Bolo Simples</h3>
-                    <div class="price">$55 <span data-en="starting" data-pt="a partir" data-es="desde">a partir</span></div>
-                    <p data-en="Perfect for small celebrations. 6" cake serving 8-10 people." data-pt="Perfeito para pequenas celebrações. Bolo de 6" que serve 8-10 pessoas." data-es="Perfecto para celebraciones pequeñas. Pastel de 6" para 8-10 personas.">Perfeito para pequenas celebrações. Bolo de 6" que serve 8-10 pessoas.</p>
-                    <div class="flavors" data-en="Flavors: Vanilla, Chocolate, Carrot" data-pt="Sabores: Baunilha, Chocolate, Cenoura" data-es="Sabores: Vainilla, Chocolate, Zanahoria">Sabores: Baunilha, Chocolate, Cenoura</div>
-                    <a href="https://buy.stripe.com/YOUR_LINK_SIMPLE" class="btn-order" data-en="Order" data-pt="Encomendar" data-es="Pedir">Encomendar</a>
-                </div>
-                <div class="menu-card featured" data-badge="MOST POPULAR" data-en-badge="MOST POPULAR" data-pt-badge="MAIS PEDIDO" data-es-badge="MÁS PEDIDO">
-                    <h3 data-en="Custom Cake" data-pt="Bolo Personalizado" data-es="Pastel Personalizado">Bolo Personalizado</h3>
-                    <div class="price">$95 <span data-en="starting" data-pt="a partir" data-es="desde">a partir</span></div>
-                    <p data-en="Our bestseller! 8" themed cake. Serves 15-20 people." data-pt="O mais pedido! Bolo de 8" com decoração temática. Serve 15-20 pessoas." data-es="¡El más pedido! Pastel de 8" con decoración temática. Para 15-20 personas.">O mais pedido! Bolo de 8" com decoração temática. Serve 15-20 pessoas.</p>
-                    <div class="flavors" data-en="Flavors: Brigadeiro, Cream & Strawberry, Red Velvet" data-pt="Sabores: Brigadeiro, Ninho c/ Morango, Red Velvet" data-es="Sabores: Brigadeiro, Nido con Fresa, Red Velvet">Sabores: Brigadeiro, Ninho c/ Morango, Red Velvet</div>
-                    <a href="https://buy.stripe.com/YOUR_LINK_CUSTOM" class="btn-order" data-en="Order" data-pt="Encomendar" data-es="Pedir">Encomendar</a>
+                    <h3 data-en="Cakes" data-pt="Bolos" data-es="Pasteles">Bolos</h3>
+                    <div class="price">$__ <span data-en="starting" data-pt="a partir" data-es="desde">a partir</span></div>
+                    <p data-en="Custom cakes for birthdays, weddings, and other celebrations." data-pt="Bolos personalizados para aniversários, casamentos e outras comemorações." data-es="Pasteles personalizados para cumpleaños, bodas y otras celebraciones.">Bolos personalizados para aniversários, casamentos e outras comemorações.</p>
                 </div>
                 <div class="menu-card">
-                    <h3 data-en="Party Kit" data-pt="Kit Festa" data-es="Kit Fiesta">Kit Festa</h3>
-                    <div class="price">$150 <span data-en="starting" data-pt="a partir" data-es="desde">a partir</span></div>
-                    <p data-en="Custom cake + 24 sweets + 12 cupcakes. Serves 20+ people." data-pt="Bolo personalizado + 24 docinhos + 12 cupcakes. Serve 20+ pessoas." data-es="Pastel personalizado + 24 dulces + 12 cupcakes. Para 20+ personas.">Bolo personalizado + 24 docinhos + 12 cupcakes. Serve 20+ pessoas.</p>
-                    <div class="flavors" data-en="Includes table setup" data-pt="Inclui montagem na mesa de festa" data-es="Incluye montaje en mesa de fiesta">Inclui montagem na mesa de festa</div>
-                    <a href="https://buy.stripe.com/YOUR_LINK_KIT" class="btn-order" data-en="Order" data-pt="Encomendar" data-es="Pedir">Encomendar</a>
+                    <h3 data-en="Fine Sweets" data-pt="Doces finos" data-es="Dulces finos">Doces finos</h3>
+                    <div class="price">$__ <span data-en="starting" data-pt="a partir" data-es="desde">a partir</span></div>
+                    <p data-en="Handmade sweets for party tables, like morangos do amor and other creations." data-pt="Docinhos artesanais para mesas de festa, como morangos do amor e outras criações." data-es="Dulces artesanales para mesas de fiesta, como morangos do amor y otras creaciones.">Docinhos artesanais para mesas de festa, como morangos do amor e outras criações.</p>
+                </div>
+                <div class="menu-card">
+                    <h3 data-en="Boxes &amp; Occasions" data-pt="Caixas &amp; datas" data-es="Cajas y fechas">Caixas &amp; datas</h3>
+                    <div class="price">$__ <span data-en="starting" data-pt="a partir" data-es="desde">a partir</span></div>
+                    <p data-en="Giftable boxes for special dates, like Valentine's Day." data-pt="Caixas presenteáveis para datas especiais, como Dia dos Namorados." data-es="Cajas para regalar en fechas especiales, como el Día de San Valentín.">Caixas presenteáveis para datas especiais, como Dia dos Namorados.</p>
                 </div>
             </div>
-            <div style="text-align: center; margin-top: 3rem;">
-                <p style="color: var(--soft-grey); font-size: 0.85rem; font-style: italic;" data-en="💳 Secure payment via Stripe | Pix, Card, or Venmo" data-pt="💳 Pagamento seguro via Stripe | Pix, Cartão, ou Venmo" data-es="💳 Pago seguro vía Stripe | Pix, Tarjeta, o Venmo">💳 Pagamento seguro via Stripe | Pix, Cartão, ou Venmo</p>
+            <div style="text-align: center; margin-top: 2.5rem;">
+                <a href="https://wa.me/15085550123" class="btn-order" style="display:inline-block; width:auto; padding:1rem 2.5rem;" target="_blank" data-en="Request a quote on WhatsApp" data-pt="Solicitar orçamento pelo WhatsApp" data-es="Solicitar presupuesto por WhatsApp">Solicitar orçamento pelo WhatsApp</a>
+            </div>
+            <div class="notice-box" style="max-width: 700px; margin-left: auto; margin-right: auto;">
+                <p data-en="&quot;What changes the price: size and number of servings, level of decoration detail, special ingredients, and rush turnaround. Every quote is personal — message Si on WhatsApp for an exact number.&quot;" data-pt="&quot;O que muda o preço: tamanho e número de porções, nível de detalhe da decoração, ingredientes especiais e prazo de entrega urgente. Cada orçamento é personalizado — fale com a Si pelo WhatsApp para um valor exato.&quot;" data-es="&quot;Qué cambia el precio: tamaño y número de porciones, nivel de detalle de la decoración, ingredientes especiales y entrega urgente. Cada presupuesto es personalizado — escribe a Si por WhatsApp para un valor exacto.&quot;">"O que muda o preço: tamanho e número de porções, nível de detalhe da decoração, ingredientes especiais e prazo de entrega urgente. Cada orçamento é personalizado — fale com a Si pelo WhatsApp para um valor exato."</p>
             </div>
         </div>
     </section>
@@ -1133,7 +1134,7 @@
             <div class="order-grid">
                 <div class="order-info">
                     <h3 data-en="How It Works" data-pt="Como Funciona" data-es="Cómo Funciona">Como Funciona</h3>
-                    <p data-en="It's simple! Choose one of the packages above and pay directly through Stripe, or fill out the form for a fully personalized cake." data-pt="É simples! Escolha um dos pacotes acima e pague diretamente pelo Stripe, ou preencha o formulário para um bolo totalmente personalizado." data-es="¡Es simple! Elige uno de los paquetes de arriba y paga directamente a través de Stripe, o completa el formulario para un pastel totalmente personalizado.">É simples! Escolha um dos pacotes acima e pague diretamente pelo Stripe, ou preencha o formulário para um bolo totalmente personalizado.</p>
+                    <p data-en="It's simple! Fill out the form with your event details, and reserve your date with a deposit." data-pt="É simples! Preencha o formulário com os detalhes do seu evento e reserve sua data com um sinal." data-es="¡Es simple! Completa el formulario con los detalles de tu evento y reserva tu fecha con un depósito.">É simples! Preencha o formulário com os detalhes do seu evento e reserve sua data com um sinal.</p>
 
                     <div class="contact-item">
                         <div class="contact-icon">📱</div>
@@ -1169,7 +1170,7 @@
                     </div>
                 </div>
                 <div class="order-form">
-                    <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+                    <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST" id="orderForm">
                         <div class="form-row">
                             <div class="form-group">
                                 <label data-en="Name *" data-pt="Nome *" data-es="Nombre *">Nome *</label>
@@ -1212,6 +1213,17 @@
                         <button type="submit" class="btn-submit" data-en="Request Quote" data-pt="Solicitar Orçamento" data-es="Solicitar Cotización">Solicitar Orçamento</button>
                     </form>
                     <p class="form-note" data-en="⚡ Reply within 24h | Payment via Stripe, Pix or Venmo" data-pt="⚡ Resposta em até 24h | Pagamento via Stripe, Pix ou Venmo" data-es="⚡ Respuesta en 24h | Pago vía Stripe, Pix o Venmo">⚡ Resposta em até 24h | Pagamento via Stripe, Pix ou Venmo</p>
+
+                    <!-- Deposit step: relocated from the old per-package Stripe buttons. Real payment needs only a
+                         Stripe Payment Link URL (no secret key, ever) — stubbed disabled until that link exists. -->
+                    <div class="reserve-step" id="reserveStep" hidden>
+                        <h4 data-en="Reserve your date" data-pt="Reservar sua data" data-es="Reservar tu fecha">Reservar sua data</h4>
+                        <p data-en="A deposit secures your date on the calendar." data-pt="Um sinal garante sua data na agenda." data-es="Un depósito asegura tu fecha en la agenda.">Um sinal garante sua data na agenda.</p>
+                        <div class="reserve-amount">$__ <span data-en="deposit" data-pt="de sinal" data-es="de depósito">de sinal</span></div>
+                        <button type="button" class="btn-submit" id="reserveDepositBtn" disabled aria-disabled="true" data-en="Reserve with card (demo)" data-pt="Reservar com cartão (demo)" data-es="Reservar con tarjeta (demo)">Reservar com cartão (demo)</button>
+                        <p class="reserve-note" data-en="Demo only — connect a real Stripe Payment Link (test mode) to enable this. No secret key belongs in this file, ever." data-pt="Somente demonstração — conecte um Payment Link real do Stripe (modo teste) para ativar. Nenhuma chave secreta deve estar neste arquivo, nunca." data-es="Solo demostración — conecta un Payment Link real de Stripe (modo prueba) para activar. Ninguna clave secreta debe estar en este archivo, nunca.">Somente demonstração — conecte um Payment Link real do Stripe (modo teste) para ativar. Nenhuma chave secreta deve estar neste arquivo, nunca.</p>
+                        <div class="reserve-confirmed" id="reserveConfirmed" hidden data-en="Date reserved" data-pt="Data reservada" data-es="Fecha reservada">Data reservada</div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -1307,17 +1319,6 @@
                     }
                 }
             });
-
-            // Update featured badge
-            const featured = document.querySelector('.menu-card.featured');
-            if (featured) {
-                const badge = featured.getAttribute(`data-${lang}-badge`);
-                if (badge) {
-                    const style = document.createElement('style');
-                    style.textContent = `.menu-card.featured::before { content: '${badge}' !important; }`;
-                    document.head.appendChild(style);
-                }
-            }
 
             // Update html lang attribute
             document.documentElement.lang = lang === 'pt' ? 'pt-BR' : lang === 'es' ? 'es-US' : 'en-US';
@@ -1487,6 +1488,22 @@
                 dragX = 0;
             });
         })();
+
+        // ===== ORDER FORM → RESERVE STEP =====
+        // The Formspree action is still a placeholder (YOUR_FORM_ID), so this does not attempt
+        // a real network submission or claim one succeeded. It only advances the demo UI once the
+        // browser's own validation passes. reserveDepositBtn stays disabled — there is no real
+        // Stripe Payment Link wired up, so "Data reservada" can never be triggered here.
+        const orderForm = document.getElementById('orderForm');
+        const reserveStep = document.getElementById('reserveStep');
+        if (orderForm && reserveStep) {
+            orderForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                if (!orderForm.checkValidity()) { orderForm.reportValidity(); return; }
+                reserveStep.hidden = false;
+                reserveStep.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
+            });
+        }
 
         // Navbar scroll effect
         window.addEventListener('scroll', () => {
