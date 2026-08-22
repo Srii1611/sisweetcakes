@@ -330,10 +330,65 @@
             gap: 1.5rem;
         }
 
+        .gallery-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-bottom: 2.5rem;
+            flex-wrap: wrap;
+        }
+
+        .gallery-tab {
+            background: none;
+            border: 1px solid var(--light-grey);
+            padding: 0.7rem 1.5rem;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--soft-grey);
+            cursor: pointer;
+            transition: color 0.3s, border-color 0.3s;
+        }
+
+        .gallery-tab:hover { color: var(--charcoal); }
+        .gallery-tab.active {
+            color: var(--charcoal);
+            border-color: var(--warm-gold);
+        }
+
+        .gallery-grid-wrap { position: relative; }
+
+        .gallery-grid.transitioning-out {
+            opacity: 0;
+            transform: translateY(8px);
+            transition: opacity 0.15s ease, transform 0.15s ease;
+        }
+
+        .gallery-grid.transitioning-in {
+            opacity: 0;
+            transform: translateY(8px);
+        }
+
+        .gallery-grid.visible {
+            opacity: 1;
+            transform: translateY(0);
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+
+        .gallery-empty {
+            grid-column: 1 / -1;
+            text-align: center;
+            color: var(--soft-grey);
+            font-style: italic;
+            padding: 3rem 0;
+        }
+
         .gallery-item {
             position: relative;
             overflow: hidden;
-            aspect-ratio: 1;
+            aspect-ratio: 4/5;
             cursor: pointer;
         }
 
@@ -772,6 +827,16 @@
             font-weight: 300;
         }
 
+        @media (prefers-reduced-motion: reduce) {
+            .gallery-grid.transitioning-out,
+            .gallery-grid.transitioning-in,
+            .gallery-grid.visible {
+                transition: none !important;
+                transform: none !important;
+                opacity: 1 !important;
+            }
+        }
+
         /* ===== RESPONSIVE ===== */
         @media (max-width: 900px) {
             .about-grid, .order-grid { grid-template-columns: 1fr; gap: 3rem; }
@@ -858,8 +923,15 @@
                 <div class="section-divider"></div>
                 <p data-en="Every cake tells a story. Here are some of the creations I've had the pleasure of making." data-pt="Cada bolo conta uma história. Aqui estão algumas das criações que tive o prazer de fazer." data-es="Cada pastel cuenta una historia. Aquí están algunas de las creaciones que he tenido el placer de hacer.">Cada bolo conta uma história. Aqui estão algumas das criações que tive o prazer de fazer.</p>
             </div>
-            <!-- Gallery grid populated by JS from the MEDIA manifest below (see Section 2 render logic) -->
-            <div class="gallery-grid" id="galleryGrid"></div>
+            <div class="gallery-tabs" role="tablist">
+                <button class="gallery-tab active" role="tab" aria-selected="true" data-tab="bolos" data-en="Cakes" data-pt="Bolos" data-es="Pasteles">Bolos</button>
+                <button class="gallery-tab" role="tab" aria-selected="false" data-tab="doces_finos" data-en="Fine Sweets" data-pt="Doces finos" data-es="Dulces finos">Doces finos</button>
+                <button class="gallery-tab" role="tab" aria-selected="false" data-tab="caixas" data-en="Boxes &amp; Occasions" data-pt="Caixas &amp; datas" data-es="Cajas y fechas">Caixas &amp; datas</button>
+            </div>
+            <!-- Gallery grid populated by JS from the MEDIA manifest (see renderGallery) -->
+            <div class="gallery-grid-wrap">
+                <div class="gallery-grid visible" id="galleryGrid"></div>
+            </div>
         </div>
     </section>
 
@@ -1175,6 +1247,66 @@
             // Update html lang attribute
             document.documentElement.lang = lang === 'pt' ? 'pt-BR' : lang === 'es' ? 'es-US' : 'en-US';
         }
+
+        // ===== GALLERY: tabs + manifest render + animated switch =====
+        const GALLERY_FOLDER = { bolos: 'bolos', doces_finos: 'doces-finos', caixas: 'caixas' };
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let currentGalleryTab = 'bolos';
+
+        function galleryItemHTML(tab, item, index) {
+            const folder = GALLERY_FOLDER[tab];
+            const eagerAttr = index === 0 ? '' : 'loading="lazy"';
+            return `<div class="gallery-item" data-index="${index}">
+                <img src="public/media/${folder}/${item.file}" width="${item.w}" height="${item.h}" ${eagerAttr} decoding="async" alt="${item.alt}">
+                <div class="gallery-overlay"><span data-en="View" data-pt="Ver" data-es="Ver">Ver</span></div>
+            </div>`;
+        }
+
+        function renderGalleryContent(tab) {
+            const grid = document.getElementById('galleryGrid');
+            const items = MEDIA[tab] || [];
+            if (items.length === 0) {
+                grid.innerHTML = '<div class="gallery-empty" data-en="New photos coming soon." data-pt="Novidades em breve." data-es="Novedades pronto.">Novidades em breve.</div>';
+            } else {
+                grid.innerHTML = items.map((item, i) => galleryItemHTML(tab, item, i)).join('');
+            }
+            // newly inserted nodes default to PT text; sync to whatever language is currently active
+            grid.querySelectorAll('[data-en][data-pt]').forEach(el => {
+                const text = el.getAttribute(`data-${currentLang}`);
+                if (text) el.innerHTML = text;
+            });
+        }
+
+        function switchGalleryTab(tab) {
+            if (tab === currentGalleryTab) return;
+            currentGalleryTab = tab;
+            document.querySelectorAll('.gallery-tab').forEach(btn => {
+                const isActive = btn.dataset.tab === tab;
+                btn.classList.toggle('active', isActive);
+                btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+            });
+            const grid = document.getElementById('galleryGrid');
+            if (prefersReducedMotion) {
+                renderGalleryContent(tab);
+                return;
+            }
+            grid.classList.remove('visible');
+            grid.classList.add('transitioning-out');
+            setTimeout(() => {
+                renderGalleryContent(tab);
+                grid.classList.remove('transitioning-out');
+                grid.classList.add('transitioning-in');
+                void grid.offsetWidth; // force reflow so the removal below animates
+                grid.classList.remove('transitioning-in');
+                grid.classList.add('visible');
+            }, 150);
+        }
+
+        document.querySelectorAll('.gallery-tab').forEach(btn => {
+            btn.addEventListener('click', () => switchGalleryTab(btn.dataset.tab));
+        });
+
+        renderGalleryContent('bolos');
 
         // Navbar scroll effect
         window.addEventListener('scroll', () => {
